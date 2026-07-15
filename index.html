@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7e8ec" />
+  <title>For You ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <audio id="bg-music" loop preload="auto">
+    <source src="music/soft.mp3" type="audio/mpeg" />
+  </audio>
+  <button id="music-toggle" class="music-toggle" type="button" hidden aria-label="Toggle music">
+    ♪
+  </button>
+
+  <!-- 1. LANDING / PASSWORD -->
+  <section id="gate" class="screen gate" aria-label="Enter the secret code">
+    <div class="gate__bloom" aria-hidden="true"></div>
+    <div class="gate__content">
+      <h1 class="gate__title">Enter the secret code.</h1>
+      <p class="gate__hint">Four digits that belong only to us</p>
+      <p class="gate__clue">Hint: IT'S OUR BIRTHDAY 💕</p>
+      <form id="pass-form" class="pass-form" autocomplete="off">
+        <div id="pass-display" class="pass-display" aria-label="Secret code entry">
+          <span class="pass-dot" data-slot="0"></span>
+          <span class="pass-dot" data-slot="1"></span>
+          <span class="pass-dot" data-slot="2"></span>
+          <span class="pass-dot" data-slot="3"></span>
+        </div>
+        <div class="keypad" role="group" aria-label="Number keypad">
+          <button type="button" class="keypad__key" data-key="1">1</button>
+          <button type="button" class="keypad__key" data-key="2">2</button>
+          <button type="button" class="keypad__key" data-key="3">3</button>
+          <button type="button" class="keypad__key" data-key="4">4</button>
+          <button type="button" class="keypad__key" data-key="5">5</button>
+          <button type="button" class="keypad__key" data-key="6">6</button>
+          <button type="button" class="keypad__key" data-key="7">7</button>
+          <button type="button" class="keypad__key" data-key="8">8</button>
+          <button type="button" class="keypad__key" data-key="9">9</button>
+          <button type="button" class="keypad__key keypad__key--action" data-key="clear" aria-label="Clear all">C</button>
+          <button type="button" class="keypad__key" data-key="0">0</button>
+          <button type="button" class="keypad__key keypad__key--action" data-key="back" aria-label="Delete last digit">⌫</button>
+        </div>
+        <p id="pass-error" class="pass-error" hidden>Not quite… try again 💕</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Hearts overlay (transition) -->
+  <div id="hearts-overlay" class="hearts-overlay" hidden aria-hidden="true"></div>
+
+  <!-- 2. PUZZLE -->
+  <section id="puzzle-screen" class="screen puzzle-screen" hidden aria-label="Photo puzzle">
+    <div class="puzzle-header">
+      <h2 class="section-title">Our Photo Puzzle</h2>
+      <p class="section-sub">Drag the pieces until our picture is whole again</p>
+    </div>
+    <div class="puzzle-stage">
+      <div id="puzzle-board" class="puzzle-board" role="list" aria-label="Puzzle board"></div>
+    </div>
+    <p id="puzzle-status" class="puzzle-status" aria-live="polite"></p>
+  </section>
+
+  <!-- Puzzle complete message -->
+  <div id="puzzle-done" class="overlay-message" hidden>
+    <p class="overlay-message__text">You completed our memories. ❤️</p>
+  </div>
+
+  <!-- 3. LOVE LETTER -->
+  <main id="letter" class="letter" hidden>
+    <header class="letter-hero">
+      <img class="letter-hero__photo" src="images/us.jpg" alt="Us together" onerror="this.src='images/us.svg'" />
+      <div class="letter-hero__veil"></div>
+      <div class="letter-hero__copy">
+        <p class="letter-hero__eyebrow">For my baby</p>
+        <h1 class="letter-hero__title">Our Story</h1>
+        <p class="letter-hero__cue">Scroll to read</p>
+      </div>
+    </header>
+
+    <section id="day-we-met" class="letter-section">
+      <h2 class="section-title">The Day We Met</h2>
+      <p class="section-sub">The moment everything quietly changed</p>
+      <div class="letter-prose">
+        <p>
+          I still replay that day in my head — the way time felt a little slower,
+          the way something in me recognized you before I had the words for it.
+          What started as an ordinary moment became the beginning of us.
+        </p>
+        <p>
+          I didn’t know then how much you’d mean to me. I only knew I wanted
+          another conversation, another laugh, another reason to stay a little longer.
+        </p>
+      </div>
+    </section>
+
+    <section id="things-i-love" class="letter-section letter-section--alt">
+      <h2 class="section-title">Things I Love About You</h2>
+      <p class="section-sub">A list that keeps getting longer</p>
+      <ul class="love-list">
+        <li>The way your smile can make me melt</li>
+        <li>How you always care about me everyday</li>
+        <li>Your laugh Why? BECAUSE ITS SOO FREAKING CUTE AND SOO FREAKING ADORABLE</li>
+        <li>The comfort of just existing next to you</li>
+        <li>How you always fight for us so that we can be together</li>
+        <li>YOUR JOKE MAKES ME LAUGH SOO MUCH LIKE MAKES ME FEEL LIKE I AM WITH THE RIGHT PERSON</li>
+      </ul>
+    </section>
+
+    <section id="memories" class="letter-section">
+      <h2 class="section-title">Our Memories</h2>
+      <p class="section-sub">Tiny landmarks in the story we’re writing</p>
+      <div class="memories">
+        <figure class="memory">
+          <div class="memory__frame">
+            <img src="images/memory1.jpg" alt="A favorite memory" onerror="this.onerror=null;this.src='images/memory1.svg'" />
+          </div>
+          <figcaption>Remember our first date? We looked so cute and innocent. HAHAHHAHAHA</figcaption>
+        </figure>
+        <figure class="memory">
+          <div class="memory__frame">
+            <img src="images/memory2.jpg" alt="A favorite memory" onerror="this.onerror=null;this.src='images/memory2.svg'" />
+          </div>
+          <figcaption>This is one of the happiest memories of my life. Why? CAUSE ITS OUR ONE YEAR ANNIVERSARY YAY</figcaption>
+        </figure>
+        <figure class="memory">
+          <div class="memory__frame">
+            <img src="images/memory3.jpg" alt="A favorite memory" onerror="this.onerror=null;this.src='images/memory3.svg'" />
+          </div>
+          <figcaption>Us before we took on of our coolest photobooth pictures together.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="letter-to-you" class="letter-section letter-section--alt">
+      <h2 class="section-title">A Letter To You</h2>
+      <p class="section-sub">Straight from my heart</p>
+      <article class="love-letter-card">
+        <p>Dear Chellam,</p>
+        <p>
+          If you're reading this, I want you to know that I love you so, so much, sayang.
+          Sometimes, I honestly don't know what I did to deserve someone as amazing as you.
+        </p>
+        <p>
+          Every moment we've spent together—laughing, exploring new places, cafe hunting, gaming,
+          and all the little things in between—means so much to me. Being able to experience life
+          with the person I'm deeply in love with is something I will always cherish.
+        </p>
+        <p>
+          You truly mean the world to me, my love. And I'm sorry if I've ever caused you stress,
+          made you angry, or made you feel like giving up on me. That was never my intention.
+        </p>
+        <p>
+          Thank you for staying by my side, for loving me, and for choosing me every single day.
+          No matter what happens, I will always be grateful to have you in my life.
+        </p>
+        <p>I love you, today, tomorrow, and always.</p>
+        <p class="love-letter-card__sign">
+          Forever yours,<br />
+          <span>Rai ❤️</span>
+        </p>
+      </article>
+    </section>
+
+    <section class="letter-ending">
+      <p class="letter-ending__quote">
+        No matter where life takes us,<br />
+        I’ll always choose you.
+      </p>
+      <button id="final-btn" class="btn btn--surprise" type="button">
+        One Last Thing...
+      </button>
+    </section>
+  </main>
+
+  <!-- 4. FINAL SURPRISE -->
+  <div id="finale" class="finale" hidden role="dialog" aria-modal="true" aria-labelledby="finale-title">
+    <div class="finale__panel">
+      <div id="finale-hearts" class="finale__hearts" aria-hidden="true"></div>
+      <h2 id="finale-title" class="finale__title">
+        Will you continue making memories with me?
+      </h2>
+      <div class="finale__actions">
+        <button id="finale-yes" class="btn" type="button">Yes ❤️</button>
+      </div>
+      <p id="finale-reply" class="finale__reply" hidden>YAY LOP U BB!!!</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
